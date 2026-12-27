@@ -5,17 +5,30 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev --host 0.0.0.0 --port 4321",
-    "build": "astro build",
+    "build": "astro build && pagefind --site dist/public",
     "preview": "astro preview --host 0.0.0.0 --port 4321",
     "check": "astro check"
   },
   "dependencies": {
+    "@astrojs/mdx": "^7.0.8",
     "@astrojs/rss": "^4.0.19",
     "@astrojs/sitemap": "^3.7.5",
-    "astro": "^7.4.12"
+    "@fontsource-variable/inter": "^6.0.1",
+    "@fontsource-variable/jetbrains-mono": "^6.0.1",
+    "@fontsource-variable/manrope": "^6.0.0",
+    "@iconify-json/lucide": "^1.2.169",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.4.12",
+    "astro-icon": "^1.2.0",
+    "dompurify": "^3.5.2",
+    "gsap": "^3.15.1",
+    "marked": "^18.4.4",
+    "shiki": "^4.8.2",
+    "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "pagefind": "^1.6.0",
     "typescript": "~5.9.3"
   }
 }

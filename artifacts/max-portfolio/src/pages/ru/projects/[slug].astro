@@ -1,0 +1,144 @@
+---
+import { getCollection, render } from "astro:content";
+import { Icon } from "astro-icon/components";
+import SiteLayout from "../../../layouts/SiteLayout.astro";
+
+export async function getStaticPaths() {
+  const projects = (await getCollection("projects", ({ data }) => data.locale === "ru")).sort(
+    (a, b) => a.data.order - b.data.order,
+  );
+  return projects.map((project, index) => {
+    const slug = project.id.replace(/^ru\//, "");
+    const prev = index > 0 ? projects[index - 1] : null;
+    const next = index < projects.length - 1 ? projects[index + 1] : null;
+    return {
+      params: { slug },
+      props: {
+        project,
+        slug,
+        prevProject: prev ? { title: prev.data.title, slug: prev.id.replace(/^ru\//, "") } : null,
+        nextProject: next ? { title: next.data.title, slug: next.id.replace(/^ru\//, "") } : null,
+      },
+    };
+  });
+}
+
+const { project, slug, prevProject, nextProject } = Astro.props;
+const { Content } = await render(project);
+const base = import.meta.env.BASE_URL;
+---
+
+<SiteLayout
+  title={`${project.data.title} — Макс`}
+  description={project.data.description}
+  canonicalPath={`ru/projects/${slug}/`}
+  ogType="article"
+  language="ru"
+  languageSwitchHref={`${base}projects/${slug}/`}
+>
+  <main data-pagefind-body class="site-shell py-12 sm:py-20">
+    <div class="mx-auto max-w-4xl">
+      <a
+        href={`${base}ru/#projects`}
+        class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-ink-muted transition-colors hover:text-accent"
+      >
+        <Icon name="lucide:arrow-left" class="h-3.5 w-3.5" aria-hidden="true" />
+        <span>К проектам</span>
+      </a>
+
+      <header class="mt-8 border-b border-line pb-8">
+        <div class="mb-4 flex flex-wrap items-center gap-3 font-mono text-[11px] uppercase tracking-[0.14em]">
+          <span class="text-accent">0{project.data.order} / кейс</span>
+          {project.data.pythonVersion && <span class="text-ink-muted">· {project.data.pythonVersion}</span>}
+          {project.data.status && (
+            <span class="rounded-full border border-line-strong px-2.5 py-0.5 text-[10px] text-ink-soft">
+              {project.data.status}
+            </span>
+          )}
+        </div>
+
+        <h1 class="font-display text-[clamp(2.4rem,5.5vw,4rem)] font-extrabold leading-[1.03] tracking-[-0.045em] text-ink">
+          {project.data.title}<span class="text-accent">.</span>
+        </h1>
+        <p class="mt-4 max-w-2xl text-lg leading-relaxed text-ink-soft">
+          {project.data.tagline}
+        </p>
+
+        <div class="mt-6 flex flex-wrap items-center gap-3">
+          <a
+            href={project.data.repoUrl}
+            target="_blank"
+            rel="noreferrer"
+            class="inline-flex h-10 items-center gap-2 rounded-full bg-accent px-5 font-mono text-xs font-semibold uppercase tracking-[0.1em] text-canvas transition-colors hover:bg-accent-hover"
+          >
+            <span>Исходный код на GitHub</span>
+            <Icon name="lucide:arrow-up-right" class="h-3.5 w-3.5" aria-hidden="true" />
+          </a>
+          {project.data.docsUrl && (
+            <a
+              href={project.data.docsUrl}
+              target="_blank"
+              rel="noreferrer"
+              class="inline-flex h-10 items-center gap-2 rounded-full border border-line-strong px-5 font-mono text-xs uppercase tracking-[0.1em] text-ink transition-colors hover:border-ink"
+            >
+              <span>Документация</span>
+              <Icon name="lucide:arrow-up-right" class="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
+          )}
+        </div>
+
+        <div class="mt-6 flex flex-wrap gap-1.5">
+          {project.data.tags.map((tag) => (
+            <span class="rounded border border-line bg-surface px-2.5 py-1 font-mono text-[11px] text-ink-muted">
+              {tag}
+            </span>
+          ))}
+        </div>
+      </header>
+
+      <div class="my-10 overflow-hidden rounded-xl border border-line bg-[#090909]">
+        <img
+          src={`${base}${project.data.cover}`}
+          alt={`Архитектурная схема ${project.data.title}`}
+          width="800"
+          height="500"
+          class="aspect-[16/10] w-full object-cover"
+        />
+      </div>
+
+      <article class="prose-editorial max-w-none">
+        <Content />
+      </article>
+
+      <nav
+        aria-label="Навигация по проектам"
+        class="mt-16 grid gap-4 border-t border-line pt-8 sm:grid-cols-2"
+      >
+        {prevProject ? (
+          <a
+            href={`${base}ru/projects/${prevProject.slug}/`}
+            class="group flex flex-col gap-1 rounded-xl border border-line bg-surface p-5 transition-colors hover:border-line-strong hover:bg-surface-raised"
+          >
+            <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-ink-muted">← Предыдущий</span>
+            <span class="font-display text-lg font-bold text-ink transition-colors group-hover:text-accent">
+              {prevProject.title}
+            </span>
+          </a>
+        ) : (
+          <div />
+        )}
+        {nextProject && (
+          <a
+            href={`${base}ru/projects/${nextProject.slug}/`}
+            class="group flex flex-col gap-1 rounded-xl border border-line bg-surface p-5 text-right transition-colors hover:border-line-strong hover:bg-surface-raised"
+          >
+            <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-ink-muted">Следующий →</span>
+            <span class="font-display text-lg font-bold text-ink transition-colors group-hover:text-accent">
+              {nextProject.title}
+            </span>
+          </a>
+        )}
+      </nav>
+    </div>
+  </main>
+</SiteLayout>

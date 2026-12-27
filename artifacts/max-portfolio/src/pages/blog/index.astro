@@ -1,10 +1,12 @@
 ---
 import { getCollection } from "astro:content";
+import { Icon } from "astro-icon/components";
 import SiteLayout from "../../layouts/SiteLayout.astro";
 
 const base = import.meta.env.BASE_URL;
-const posts = (await getCollection("blog", ({ data }) => !data.draft && data.locale === "en"))
-  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const posts = (await getCollection("blog", ({ data }) => !data.draft && data.locale === "en")).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
 const formatDate = (date: Date) =>
   new Intl.DateTimeFormat("en", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" }).format(date);
 ---
@@ -16,26 +18,57 @@ const formatDate = (date: Date) =>
   language="en"
   languageSwitchHref={`${base}ru/blog/`}
 >
-  <main class="page-main">
-    <div class="site-shell page-intro">
-      <p class="section-label">blog</p>
-      <h1>Writing</h1>
-      <p>Ideas, implementation notes, and patterns from working with Python, async systems, typing, and APIs.</p>
+  <main data-pagefind-body class="site-shell py-14 sm:py-24">
+    <div class="mb-12">
+      <p class="mb-3 font-mono text-xs uppercase tracking-[0.18em] text-accent">blog / archive</p>
+      <h1 class="font-display text-[clamp(2.5rem,5.5vw,4.2rem)] font-extrabold tracking-[-0.045em] text-ink">
+        Writing<span class="text-accent">.</span>
+      </h1>
+      <p class="mt-4 max-w-2xl text-base leading-relaxed text-ink-soft">
+        Ideas, implementation notes, and patterns from working with Python, async systems, typing, and APIs.
+      </p>
     </div>
-    <div class="site-shell archive-list">
-      {posts.length ? posts.map((post) => (
-        <article class="archive-item">
-          <div class="archive-meta">
-            <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
-            {post.data.updatedDate && <div>Updated {formatDate(post.data.updatedDate)}</div>}
-          </div>
-          <div>
-            <h2><a href={`${base}blog/${post.id}/`}>{post.data.title}</a></h2>
-            <p>{post.data.description}</p>
-            <div class="post-tags">{post.data.tags.map((tag) => <span class="tag">{tag}</span>)}</div>
-          </div>
-        </article>
-      )) : <div class="empty-state">No published notes yet. Check back soon.</div>}
-    </div>
+
+    {posts.length ? (
+      <div class="divide-y divide-line border-y border-line">
+        {posts.map((post) => (
+          <article class="group">
+            <a
+              href={`${base}blog/${post.id}/`}
+              class="grid gap-4 py-8 transition-colors hover:bg-white/[0.015] md:grid-cols-[170px_1fr_auto] md:items-start md:gap-8 md:px-3"
+            >
+              <div class="pt-1 font-mono text-xs text-ink-muted">
+                <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+                {post.data.updatedDate && (
+                  <div class="mt-1 text-[10px]">Updated {formatDate(post.data.updatedDate)}</div>
+                )}
+              </div>
+              <div>
+                <h2 class="font-display text-2xl font-bold tracking-[-0.025em] text-ink transition-colors group-hover:text-accent">
+                  {post.data.title}
+                </h2>
+                <p class="mt-2 max-w-2xl text-sm leading-relaxed text-ink-soft">
+                  {post.data.description}
+                </p>
+                <div class="mt-3 flex flex-wrap gap-1.5">
+                  {post.data.tags.map((tag) => (
+                    <span class="rounded border border-line px-2 py-0.5 font-mono text-[10px] text-ink-muted">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+              <span class="hidden pt-1 text-ink-muted transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent md:inline-flex">
+                <Icon name="lucide:arrow-up-right" class="h-5 w-5" aria-hidden="true" />
+              </span>
+            </a>
+          </article>
+        ))}
+      </div>
+    ) : (
+      <p class="rounded-xl border border-line bg-surface p-8 text-center font-mono text-sm text-ink-muted">
+        No published notes yet. Check back soon.
+      </p>
+    )}
   </main>
 </SiteLayout>

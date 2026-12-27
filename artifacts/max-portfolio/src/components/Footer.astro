@@ -1,0 +1,39 @@
+---
+import { Icon } from "astro-icon/components";
+
+interface Props {
+  language: "en" | "ru";
+  localizedHome: string;
+  rssHref: string;
+}
+
+const { language, localizedHome, rssHref } = Astro.props;
+const isRu = language === "ru";
+---
+
+<footer data-pagefind-ignore class="border-t border-line py-10">
+  <div class="site-shell flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
+    <div class="flex flex-col gap-1">
+      <a href={localizedHome} class="font-display text-lg font-extrabold tracking-[-0.04em] text-ink">
+        Max<span class="text-accent">.</span>
+      </a>
+      <p class="font-mono text-xs text-ink-muted">
+        © {new Date().getFullYear()} {isRu ? "Макс · Backend и распределённые системы." : "Max · Backend & distributed systems."}
+      </p>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-6 font-mono text-xs text-ink-soft">
+      <a href={rssHref} class="transition-colors hover:text-ink">RSS</a>
+      <a href="https://github.com/GrehBan" target="_blank" rel="noreferrer" class="transition-colors hover:text-ink">
+        GitHub ↗
+      </a>
+      <a href="https://t.me/maxexban" target="_blank" rel="noreferrer" class="transition-colors hover:text-ink">
+        Telegram ↗
+      </a>
+      <a href="#top" class="inline-flex items-center gap-1.5 text-ink transition-colors hover:text-accent">
+        <span>{isRu ? "Наверх" : "Top"}</span>
+        <Icon name="lucide:arrow-up" class="h-3.5 w-3.5" aria-hidden="true" />
+      </a>
+    </div>
+  </div>
+</footer>

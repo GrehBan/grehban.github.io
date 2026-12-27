@@ -1,7 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320">
-  <rect width="320" height="320" fill="#171b26"/>
-  <circle cx="160" cy="160" r="155" fill="#6d4aff" fill-opacity=".16"/>
-  <circle cx="160" cy="119" r="55" fill="#a78bfa"/>
-  <path d="M56 286c11-59 50-89 104-89s93 30 104 89" fill="#a78bfa"/>
-  <text x="160" y="306" text-anchor="middle" fill="#f4f0ff" font-family="monospace" font-size="18">MAX</text>
+  <rect width="320" height="320" fill="#0c0c0c"/>
+  <circle cx="160" cy="160" r="142" fill="none" stroke="#1f1f1f" stroke-width="2"/>
+  <text x="160" y="196" text-anchor="middle" fill="#f5f5f5" font-family="Arial, sans-serif" font-size="112" font-weight="800" letter-spacing="-4">M<tspan fill="#ff6a00">.</tspan></text>
+  <text x="160" y="256" text-anchor="middle" fill="#737373" font-family="monospace" font-size="16" letter-spacing="3">@GREHBAN</text>
 </svg>
