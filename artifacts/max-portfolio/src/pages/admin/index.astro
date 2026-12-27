@@ -1,82 +1,295 @@
 ---
 import { Icon } from "astro-icon/components";
 import SiteLayout from "../../layouts/SiteLayout.astro";
-
-const englishPostsUrl =
-  "https://github.com/GrehBan/grehban.github.io/tree/master/artifacts/max-portfolio/src/content/blog";
-const russianPostsUrl = `${englishPostsUrl}/ru`;
-const projectsUrl =
-  "https://github.com/GrehBan/grehban.github.io/tree/master/artifacts/max-portfolio/src/content/projects";
 ---
 
 <SiteLayout
-  title="Content editor — Max"
-  description="Manage portfolio blog posts and project case studies in the GitHub repository."
+  title="Blog Editor — Max"
+  description="Authenticated Markdown/MDX blog editor backed by GitHub API."
   canonicalPath="admin/"
   language="en"
   languageSwitchHref={`${import.meta.env.BASE_URL}ru/`}
   noIndex={true}
   languageAlternates={false}
 >
-  <main data-pagefind-ignore class="site-shell py-14 sm:py-24">
-    <div class="mx-auto max-w-3xl space-y-6">
-      <header class="mb-8">
-        <p class="mb-3 font-mono text-xs uppercase tracking-[0.18em] text-accent">content / editor</p>
-        <h1 class="font-display text-[clamp(2.2rem,5vw,3.5rem)] font-extrabold tracking-[-0.04em] text-ink">
-          Manage content<span class="text-accent">.</span>
-        </h1>
-        <p class="mt-3 text-base leading-relaxed text-ink-soft">
-          Blog posts and project case studies are Markdown/MDX files in this repository.
-          GitHub handles authentication and records each change as a commit.
-        </p>
-      </header>
+  <main data-pagefind-ignore class="site-shell py-10 sm:py-14">
+    <!-- Login view (only visible to anonymous visitors) -->
+    <section id="admin-login-view" class="mx-auto max-w-lg py-10 sm:py-16">
+      <p class="mb-3 font-mono text-xs uppercase tracking-[0.18em] text-accent">admin / github api</p>
+      <h1 class="font-display text-4xl font-extrabold tracking-[-0.04em] text-ink sm:text-5xl">
+        Blog editor<span class="text-accent">.</span>
+      </h1>
+      <p class="mt-4 text-sm leading-relaxed text-ink-soft">
+        Статический редактор поверх GitHub Contents API. Токен хранится только в вашем браузере
+        и не отправляется никуда, кроме <code class="rounded border border-line px-1.5 py-0.5 font-mono text-xs text-ink">api.github.com</code>.
+      </p>
 
-      <section class="rounded-xl border border-line bg-surface p-6">
-        <h2 class="font-display text-lg font-bold text-ink">Repository folders</h2>
-        <div class="mt-4 flex flex-wrap gap-3">
-          <a
-            href={englishPostsUrl}
-            target="_blank"
-            rel="noreferrer"
-            class="inline-flex h-10 items-center gap-2 rounded-full bg-accent px-5 font-mono text-xs font-semibold text-canvas transition-colors hover:bg-accent-hover"
-          >
-            <span>English posts</span>
-            <Icon name="lucide:arrow-up-right" class="h-3.5 w-3.5" aria-hidden="true" />
-          </a>
-          <a
-            href={russianPostsUrl}
-            target="_blank"
-            rel="noreferrer"
-            class="inline-flex h-10 items-center gap-2 rounded-full border border-line-strong px-5 font-mono text-xs text-ink transition-colors hover:border-ink"
-          >
-            <span>Русские посты</span>
-            <Icon name="lucide:arrow-up-right" class="h-3.5 w-3.5" aria-hidden="true" />
-          </a>
-          <a
-            href={projectsUrl}
-            target="_blank"
-            rel="noreferrer"
-            class="inline-flex h-10 items-center gap-2 rounded-full border border-line-strong px-5 font-mono text-xs text-ink transition-colors hover:border-ink"
-          >
-            <span>Project cases</span>
-            <Icon name="lucide:arrow-up-right" class="h-3.5 w-3.5" aria-hidden="true" />
-          </a>
+      <form id="admin-login-form" class="mt-8 space-y-5 rounded-xl border border-line bg-surface p-6">
+        <div>
+          <label for="admin-token-input" class="mb-2 block font-mono text-xs uppercase tracking-[0.12em] text-ink-soft">
+            Fine-grained GitHub PAT
+          </label>
+          <input
+            id="admin-token-input"
+            type="password"
+            autocomplete="off"
+            placeholder="github_pat_..."
+            required
+            class="w-full rounded-lg border border-line-strong bg-canvas px-3.5 py-2.5 font-mono text-sm text-ink placeholder:text-ink-muted focus:border-accent focus:outline-none"
+          />
         </div>
-      </section>
 
-      <section class="rounded-xl border border-line bg-surface p-6">
-        <h2 class="font-display text-lg font-bold text-ink">Blog frontmatter template</h2>
-        <pre class="mt-4 overflow-x-auto rounded-lg border border-line bg-canvas p-4 font-mono text-xs leading-relaxed text-ink-soft"><code>---
-title: "Post title"
-description: "Short summary of the post."
-pubDate: 2026-12-27
-tags: ["Python", "async"]
-draft: true
-locale: en
----
+        <label class="flex cursor-pointer items-center gap-2.5 text-xs text-ink-soft">
+          <input
+            id="admin-remember"
+            type="checkbox"
+            class="h-4 w-4 accent-[#ff6a00]"
+          />
+          <span>Запомнить токен в этом браузере (<code class="font-mono">localStorage</code>). Без галочки — только до закрытия вкладки.</span>
+        </label>
 
-Write the post here (Markdown or MDX).</code></pre>
-      </section>
-    </div>
+        <p id="admin-login-error" hidden class="rounded-lg border border-red-500/40 bg-red-500/10 px-3.5 py-2.5 text-xs text-red-300"></p>
+
+        <button
+          id="admin-login-submit"
+          type="submit"
+          class="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-accent px-6 font-mono text-xs font-semibold uppercase tracking-[0.1em] text-canvas transition-colors hover:bg-accent-hover disabled:opacity-50"
+        >
+          Войти в редактор
+        </button>
+
+        <div class="border-t border-line pt-4 text-xs leading-relaxed text-ink-muted">
+          <p class="font-medium text-ink-soft">Минимальные права токена:</p>
+          <ol class="mt-2 list-decimal space-y-1 pl-4">
+            <li>
+              Откройте{" "}
+              <a
+                href="https://github.com/settings/personal-access-tokens/new"
+                target="_blank"
+                rel="noreferrer"
+                class="text-ink underline decoration-accent underline-offset-4 hover:text-accent"
+              >
+                GitHub → Fine-grained tokens
+              </a>
+            </li>
+            <li>Repository access → <strong>Only select repositories</strong> → <code>GrehBan/grehban.github.io</code></li>
+            <li>Permissions → <strong>Contents: Read and write</strong></li>
+          </ol>
+        </div>
+      </form>
+    </section>
+
+    <!-- Authenticated workspace -->
+    <section id="admin-app-view" hidden class="space-y-5">
+      <!-- Toolbar -->
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4">
+        <div class="flex items-center gap-3">
+          <span class="font-display text-2xl font-extrabold tracking-[-0.03em] text-ink">
+            Editor<span class="text-accent">.</span>
+          </span>
+          <span id="admin-user-badge" class="rounded-full border border-line-strong px-3 py-1 font-mono text-[11px] text-ink-soft"></span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            id="admin-refresh"
+            type="button"
+            class="inline-flex h-9 items-center gap-1.5 rounded-full border border-line px-3.5 font-mono text-xs text-ink-soft transition-colors hover:border-line-strong hover:text-ink"
+          >
+            <Icon name="lucide:refresh-cw" class="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Обновить</span>
+          </button>
+          <button
+            id="admin-new-post"
+            type="button"
+            class="inline-flex h-9 items-center gap-1.5 rounded-full bg-accent px-4 font-mono text-xs font-semibold text-canvas transition-colors hover:bg-accent-hover"
+          >
+            <Icon name="lucide:plus" class="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Новый пост</span>
+          </button>
+          <button
+            id="admin-logout"
+            type="button"
+            class="inline-flex h-9 items-center gap-1.5 rounded-full border border-line px-3.5 font-mono text-xs text-ink-muted transition-colors hover:border-red-500/60 hover:text-red-300"
+          >
+            <Icon name="lucide:log-out" class="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Выйти</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Status bar -->
+      <div
+        id="admin-status"
+        data-kind="idle"
+        class="rounded-lg border border-line bg-surface px-4 py-2.5 font-mono text-xs text-ink-soft data-[kind=err]:border-red-500/40 data-[kind=err]:text-red-300 data-[kind=ok]:border-accent/40 data-[kind=ok]:text-ink"
+      >
+        Готов к работе.
+      </div>
+
+      <div class="grid gap-6 lg:grid-cols-[260px_minmax(0,1fr)]">
+        <!-- Sidebar -->
+        <aside class="flex flex-col gap-3 rounded-xl border border-line bg-surface p-3">
+          <div class="grid grid-cols-3 gap-1.5">
+            <button
+              type="button"
+              data-tab="ru"
+              class="rounded-md border border-accent bg-accent-wash px-2 py-1.5 font-mono text-[11px] font-medium text-ink transition-colors"
+            >
+              RU
+            </button>
+            <button
+              type="button"
+              data-tab="en"
+              class="rounded-md border border-line px-2 py-1.5 font-mono text-[11px] font-medium text-ink-muted transition-colors hover:text-ink"
+            >
+              EN
+            </button>
+            <button
+              type="button"
+              data-tab="local"
+              class="rounded-md border border-line px-2 py-1.5 font-mono text-[11px] font-medium text-ink-muted transition-colors hover:text-ink"
+            >
+              Черновики
+            </button>
+          </div>
+
+          <div id="admin-file-list" class="flex max-h-[65dvh] flex-col gap-1 overflow-y-auto"></div>
+        </aside>
+
+        <!-- Main editor column -->
+        <div class="min-w-0 space-y-4">
+          <!-- Frontmatter card -->
+          <div class="grid gap-3 rounded-xl border border-line bg-surface p-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div class="sm:col-span-2 lg:col-span-2">
+              <label for="f-title" class="mb-1 block font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted">Title</label>
+              <input id="f-title" type="text" placeholder="Заголовок статьи" class="w-full rounded-md border border-line bg-canvas px-3 py-2 text-sm text-ink placeholder:text-ink-muted focus:border-accent focus:outline-none" />
+            </div>
+
+            <div>
+              <label for="f-slug" class="mb-1 block font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted">Slug (kebab-case)</label>
+              <input id="f-slug" type="text" placeholder="my-new-post" class="w-full rounded-md border border-line bg-canvas px-3 py-2 font-mono text-xs text-ink placeholder:text-ink-muted focus:border-accent focus:outline-none" />
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label for="f-locale" class="mb-1 block font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted">Язык</label>
+                <select id="f-locale" class="w-full rounded-md border border-line bg-canvas px-2 py-2 font-mono text-xs text-ink focus:border-accent focus:outline-none">
+                  <option value="ru">ru</option>
+                  <option value="en">en</option>
+                </select>
+              </div>
+              <div>
+                <label for="f-ext" class="mb-1 block font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted">Формат</label>
+                <select id="f-ext" class="w-full rounded-md border border-line bg-canvas px-2 py-2 font-mono text-xs text-ink focus:border-accent focus:outline-none">
+                  <option value="md">.md</option>
+                  <option value="mdx">.mdx</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="sm:col-span-2 lg:col-span-4">
+              <label for="f-desc" class="mb-1 block font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted">Description</label>
+              <input id="f-desc" type="text" placeholder="Короткое описание для карточки, SEO и RSS" class="w-full rounded-md border border-line bg-canvas px-3 py-2 text-sm text-ink placeholder:text-ink-muted focus:border-accent focus:outline-none" />
+            </div>
+
+            <div>
+              <label for="f-pubdate" class="mb-1 block font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted">pubDate</label>
+              <input id="f-pubdate" type="date" class="w-full rounded-md border border-line bg-canvas px-3 py-2 font-mono text-xs text-ink focus:border-accent focus:outline-none" />
+            </div>
+
+            <div>
+              <label for="f-updateddate" class="mb-1 block font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted">updatedDate</label>
+              <input id="f-updateddate" type="date" class="w-full rounded-md border border-line bg-canvas px-3 py-2 font-mono text-xs text-ink focus:border-accent focus:outline-none" />
+            </div>
+
+            <div>
+              <label for="f-tags" class="mb-1 block font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted">Tags (через запятую)</label>
+              <input id="f-tags" type="text" placeholder="Python, asyncio, typing" class="w-full rounded-md border border-line bg-canvas px-3 py-2 font-mono text-xs text-ink placeholder:text-ink-muted focus:border-accent focus:outline-none" />
+            </div>
+
+            <div class="flex items-end pb-1.5">
+              <label class="flex cursor-pointer items-center gap-2 font-mono text-xs text-ink-soft">
+                <input id="f-draft" type="checkbox" class="h-4 w-4 accent-[#ff6a00]" />
+                <span>draft: true</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Path + View switch -->
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span id="admin-current-path" class="truncate font-mono text-[11px] text-ink-muted"></span>
+            <div class="flex items-center gap-1.5">
+              <button type="button" data-view-mode="edit" class="rounded-md border border-line px-2.5 py-1 font-mono text-[10px] uppercase text-ink-muted hover:text-ink">
+                Код
+              </button>
+              <button type="button" data-view-mode="split" class="rounded-md border border-accent px-2.5 py-1 font-mono text-[10px] uppercase text-ink">
+                Split
+              </button>
+              <button type="button" data-view-mode="preview" class="rounded-md border border-line px-2.5 py-1 font-mono text-[10px] uppercase text-ink-muted hover:text-ink">
+                Превью
+              </button>
+            </div>
+          </div>
+
+          <!-- Split editor + live preview -->
+          <div class="grid gap-4 lg:grid-cols-2">
+            <div id="editor-pane" class="overflow-hidden rounded-xl border border-line bg-surface">
+              <div class="border-b border-line px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.14em] text-ink-muted">
+                Markdown / MDX
+              </div>
+              <textarea
+                id="f-body"
+                spellcheck="true"
+                class="min-h-[460px] w-full resize-y bg-canvas p-4 font-mono text-[13px] leading-relaxed text-ink focus:outline-none"
+              ></textarea>
+            </div>
+
+            <div id="preview-pane" class="overflow-hidden rounded-xl border border-line bg-surface">
+              <div class="border-b border-line px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.14em] text-ink-muted">
+                Live preview
+              </div>
+              <div id="admin-preview" class="prose-editorial max-h-[540px] min-h-[460px] overflow-y-auto bg-canvas p-5 text-sm"></div>
+            </div>
+          </div>
+
+          <!-- Action buttons -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <button
+              id="btn-delete"
+              type="button"
+              hidden
+              class="inline-flex h-10 items-center gap-1.5 rounded-full border border-red-500/40 px-4 font-mono text-xs text-red-300 transition-colors hover:bg-red-500/10 disabled:opacity-50"
+            >
+              <Icon name="lucide:trash-2" class="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Удалить</span>
+            </button>
+
+            <div class="ml-auto flex flex-wrap items-center gap-2.5">
+              <button
+                id="btn-save-local"
+                type="button"
+                class="inline-flex h-10 items-center gap-1.5 rounded-full border border-line-strong px-5 font-mono text-xs text-ink transition-colors hover:border-ink"
+              >
+                <Icon name="lucide:save" class="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Сохранить локально</span>
+              </button>
+              <button
+                id="btn-publish"
+                type="button"
+                class="inline-flex h-10 items-center gap-1.5 rounded-full bg-accent px-6 font-mono text-xs font-semibold uppercase tracking-[0.08em] text-canvas transition-colors hover:bg-accent-hover disabled:opacity-50"
+              >
+                <Icon name="lucide:send" class="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Опубликовать в GitHub</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <script>
+    import "../../scripts/admin";
+  </script>
 </SiteLayout>

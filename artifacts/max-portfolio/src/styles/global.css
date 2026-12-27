@@ -200,7 +200,7 @@
   font-size: 0.86em;
 }
 
-.prose-editorial pre.astro-code {
+.prose-editorial pre {
   margin-block: 1.6em;
   padding: 1.25rem 1.35rem;
   border: 1px solid var(--color-line);
@@ -212,7 +212,7 @@
   overflow-x: auto;
 }
 
-.prose-editorial pre.astro-code code {
+.prose-editorial pre code {
   font-family: inherit;
   background: transparent;
   padding: 0;
