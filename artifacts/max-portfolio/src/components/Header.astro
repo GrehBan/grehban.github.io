@@ -1,0 +1,152 @@
+---
+import { Icon } from "astro-icon/components";
+
+interface Props {
+  language: "en" | "ru";
+  localizedHome: string;
+  switchHref: string;
+}
+
+const { language, localizedHome, switchHref } = Astro.props;
+const isRu = language === "ru";
+
+const navItems = isRu
+  ? [
+      { label: "проекты", href: `${localizedHome}#projects` },
+      { label: "стек", href: `${localizedHome}#stack` },
+      { label: "обо мне", href: `${localizedHome}#about` },
+      { label: "блог", href: `${localizedHome}#blog` },
+      { label: "контакты", href: `${localizedHome}#contact` },
+    ]
+  : [
+      { label: "projects", href: `${localizedHome}#projects` },
+      { label: "stack", href: `${localizedHome}#stack` },
+      { label: "about", href: `${localizedHome}#about` },
+      { label: "blog", href: `${localizedHome}#blog` },
+      { label: "contact", href: `${localizedHome}#contact` },
+    ];
+---
+
+<header
+  data-pagefind-ignore
+  class="sticky top-0 z-40 border-b border-line/80 bg-canvas/85 backdrop-blur-md"
+>
+  <div class="site-shell flex h-16 items-center justify-between gap-4">
+    <a
+      href={localizedHome}
+      aria-label={isRu ? "Макс — главная" : "Max — home"}
+      class="font-display text-xl font-extrabold tracking-[-0.04em] text-ink transition-opacity hover:opacity-80"
+    >
+      {isRu ? "Max" : "Max"}<span class="text-accent">.</span>
+    </a>
+
+    <nav aria-label={isRu ? "Основная навигация" : "Main navigation"} class="hidden items-center gap-7 md:flex">
+      {navItems.map((item) => (
+        <a
+          href={item.href}
+          class="font-mono text-xs tracking-wide text-ink-soft transition-colors hover:text-ink"
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="flex items-center gap-2 sm:gap-3">
+      <button
+        type="button"
+        data-search-open
+        aria-label={isRu ? "Поиск по сайту" : "Search site"}
+        title={isRu ? "Поиск (Ctrl+K / ⌘K)" : "Search (Ctrl+K / ⌘K)"}
+        class="inline-flex h-9 items-center gap-2 rounded-full border border-line bg-surface px-3 font-mono text-xs text-ink-soft transition-colors hover:border-line-strong hover:text-ink"
+      >
+        <Icon name="lucide:search" class="h-3.5 w-3.5" aria-hidden="true" />
+        <span class="hidden sm:inline">{isRu ? "поиск" : "search"}</span>
+        <kbd class="hidden rounded border border-line-strong px-1.5 py-0.5 text-[10px] text-ink-muted lg:inline">⌘K</kbd>
+      </button>
+
+      <a
+        href={switchHref}
+        lang={isRu ? "en" : "ru"}
+        aria-label={isRu ? "Switch to English" : "Переключить на русский"}
+        class="inline-flex h-9 items-center justify-center rounded-full border border-line px-3 font-mono text-[11px] font-medium tracking-wider text-ink-soft transition-colors hover:border-accent hover:text-ink"
+      >
+        {isRu ? "EN" : "RU"}
+      </a>
+
+      <button
+        type="button"
+        data-menu-open
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label={isRu ? "Открыть меню" : "Open menu"}
+        class="inline-flex h-9 items-center gap-1.5 rounded-full border border-line px-3 font-mono text-[11px] uppercase tracking-wider text-ink transition-colors hover:border-accent md:hidden"
+      >
+        <span>{isRu ? "Меню" : "Menu"}</span>
+        <Icon name="lucide:menu" class="h-3.5 w-3.5" aria-hidden="true" />
+      </button>
+    </div>
+  </div>
+</header>
+
+<div
+  id="mobile-menu"
+  data-pagefind-ignore
+  hidden
+  class="fixed inset-0 z-50 flex flex-col justify-between bg-canvas p-6 md:hidden"
+>
+  <div class="flex h-12 items-center justify-between">
+    <a href={localizedHome} class="font-display text-xl font-extrabold tracking-[-0.04em] text-ink">
+      Max<span class="text-accent">.</span>
+    </a>
+    <button
+      type="button"
+      data-menu-close
+      aria-label={isRu ? "Закрыть меню" : "Close menu"}
+      class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line-strong text-ink transition-colors hover:border-accent"
+    >
+      <Icon name="lucide:x" class="h-5 w-5" aria-hidden="true" />
+    </button>
+  </div>
+
+  <nav class="flex flex-col gap-5" aria-label={isRu ? "Мобильная навигация" : "Mobile navigation"}>
+    {navItems.map((item, i) => (
+      <a
+        href={item.href}
+        data-menu-link
+        class="group flex items-baseline gap-4 border-b border-line pb-4 font-display text-3xl font-bold tracking-[-0.03em] text-ink transition-colors hover:text-accent"
+      >
+        <span class="font-mono text-xs text-ink-muted group-hover:text-accent">0{i + 1}</span>
+        <span>{item.label}</span>
+      </a>
+    ))}
+  </nav>
+
+  <div class="flex items-center justify-between border-t border-line pt-5 font-mono text-xs text-ink-muted">
+    <span>@GrehBan</span>
+    <div class="flex items-center gap-4">
+      <a href="https://github.com/GrehBan" target="_blank" rel="noreferrer" class="hover:text-ink">GitHub ↗</a>
+      <a href="https://t.me/maxexban" target="_blank" rel="noreferrer" class="hover:text-ink">Telegram ↗</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  const menu = document.getElementById("mobile-menu");
+  const openBtn = document.querySelector("[data-menu-open]");
+  const closeBtn = document.querySelector("[data-menu-close]");
+  const links = document.querySelectorAll("[data-menu-link]");
+
+  const setOpen = (open: boolean) => {
+    if (!menu || !openBtn) return;
+    menu.hidden = !open;
+    openBtn.setAttribute("aria-expanded", String(open));
+    document.body.style.overflow = open ? "hidden" : "";
+  };
+
+  openBtn?.addEventListener("click", () => setOpen(true));
+  closeBtn?.addEventListener("click", () => setOpen(false));
+  links.forEach((link) => link.addEventListener("click", () => setOpen(false)));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && menu && !menu.hidden) setOpen(false);
+  });
+</script>

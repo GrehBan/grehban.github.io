@@ -1,4 +1,7 @@
+import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
+import tailwindcss from "@tailwindcss/vite";
+import icon from "astro-icon";
 import { defineConfig } from "astro/config";
 
 const site = process.env.SITE_URL || "https://grehban.github.io";
@@ -16,8 +19,21 @@ export default defineConfig({
   output: "static",
   trailingSlash: "always",
   outDir: "./dist/public/",
-  integrations: [sitemap()],
+  integrations: [
+    mdx(),
+    icon(),
+    sitemap({
+      filter: (page) => !page.includes("/admin/"),
+    }),
+  ],
+  markdown: {
+    shikiConfig: {
+      theme: "vesper",
+      wrap: false,
+    },
+  },
   vite: {
+    plugins: [tailwindcss()],
     server: {
       allowedHosts: true,
     },
