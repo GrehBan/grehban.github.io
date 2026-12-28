@@ -127,9 +127,9 @@ import SiteLayout from "../../layouts/SiteLayout.astro";
         Готов к работе.
       </div>
 
-      <div class="grid gap-6 lg:grid-cols-[260px_minmax(0,1fr)]">
+      <div class="grid min-w-0 gap-6 lg:grid-cols-[260px_minmax(0,1fr)]">
         <!-- Sidebar -->
-        <aside class="flex flex-col gap-3 rounded-xl border border-line bg-surface p-3">
+        <aside class="flex min-w-0 flex-col gap-3 rounded-xl border border-line bg-surface p-3">
           <div class="grid grid-cols-3 gap-1.5">
             <button
               type="button"
@@ -233,23 +233,23 @@ import SiteLayout from "../../layouts/SiteLayout.astro";
           </div>
 
           <!-- Split editor + live preview -->
-          <div class="grid gap-4 lg:grid-cols-2">
-            <div id="editor-pane" class="overflow-hidden rounded-xl border border-line bg-surface">
+          <div class="grid min-w-0 gap-4 lg:grid-cols-2">
+            <div id="editor-pane" class="min-w-0 overflow-hidden rounded-xl border border-line bg-surface">
               <div class="border-b border-line px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.14em] text-ink-muted">
                 Markdown / MDX
               </div>
               <textarea
                 id="f-body"
                 spellcheck="true"
-                class="min-h-[460px] w-full resize-y bg-canvas p-4 font-mono text-[13px] leading-relaxed text-ink focus:outline-none"
+                class="min-h-[300px] w-full resize-y bg-canvas p-4 font-mono text-[13px] leading-relaxed text-ink focus:outline-none lg:min-h-[460px]"
               ></textarea>
             </div>
 
-            <div id="preview-pane" class="overflow-hidden rounded-xl border border-line bg-surface">
+            <div id="preview-pane" class="min-w-0 overflow-hidden rounded-xl border border-line bg-surface">
               <div class="border-b border-line px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.14em] text-ink-muted">
                 Live preview
               </div>
-              <div id="admin-preview" class="prose-editorial max-h-[540px] min-h-[460px] overflow-y-auto bg-canvas p-5 text-sm"></div>
+              <div id="admin-preview" class="prose-editorial max-h-[540px] min-h-[260px] overflow-y-auto bg-canvas p-4 text-sm sm:p-5 lg:min-h-[460px]"></div>
             </div>
           </div>
 

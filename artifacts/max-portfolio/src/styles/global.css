@@ -28,8 +28,10 @@
     color: var(--color-ink);
     font-family: var(--font-sans);
     scroll-behavior: smooth;
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    -webkit-text-size-adjust: 100%;
   }
 
   body {
@@ -43,6 +45,7 @@
   h1, h2, h3, h4 {
     font-family: var(--font-display);
     text-wrap: balance;
+    overflow-wrap: break-word;
   }
 
   ::selection {
@@ -59,13 +62,20 @@
 }
 
 .site-shell {
-  width: min(1240px, calc(100% - 48px));
+  width: min(1240px, calc(100% - 32px));
+  max-width: 100%;
   margin-inline: auto;
 }
 
-@media (max-width: 640px) {
+@media (min-width: 640px) {
   .site-shell {
-    width: calc(100% - 32px);
+    width: min(1240px, calc(100% - 48px));
+  }
+}
+
+@media (min-width: 1024px) {
+  .site-shell {
+    width: min(1240px, calc(100% - 64px));
   }
 }
 
@@ -116,9 +126,12 @@
 
 /* Editorial prose styling for blog posts & project case studies */
 .prose-editorial {
+  min-width: 0;
+  max-width: 100%;
   color: var(--color-ink-soft);
-  font-size: 1.03rem;
+  font-size: clamp(0.96rem, 1.4vw, 1.03rem);
   line-height: 1.75;
+  overflow-wrap: break-word;
 }
 
 .prose-editorial > * + * {
@@ -129,7 +142,7 @@
   margin-top: 2.2em;
   margin-bottom: 0.55em;
   color: var(--color-ink);
-  font-size: clamp(1.45rem, 2.5vw, 1.85rem);
+  font-size: clamp(1.35rem, 2.5vw, 1.85rem);
   font-weight: 700;
   letter-spacing: -0.03em;
   line-height: 1.2;
@@ -139,7 +152,7 @@
   margin-top: 1.7em;
   margin-bottom: 0.45em;
   color: var(--color-ink);
-  font-size: 1.2rem;
+  font-size: clamp(1.1rem, 1.8vw, 1.2rem);
   font-weight: 600;
   letter-spacing: -0.02em;
 }
@@ -154,6 +167,7 @@
   text-decoration: underline;
   text-decoration-color: var(--color-accent);
   text-underline-offset: 4px;
+  overflow-wrap: anywhere;
   transition: color 150ms ease;
 }
 
@@ -163,7 +177,7 @@
 
 .prose-editorial ul,
 .prose-editorial ol {
-  padding-left: 1.35rem;
+  padding-left: 1.25rem;
 }
 
 .prose-editorial ul {
@@ -191,25 +205,34 @@
 }
 
 .prose-editorial :not(pre) > code {
-  padding: 0.14em 0.42em;
+  padding: 0.14em 0.4em;
   border: 1px solid var(--color-line-strong);
   border-radius: 4px;
   background: var(--color-surface);
   color: var(--color-ink);
   font-family: var(--font-mono);
-  font-size: 0.86em;
+  font-size: 0.85em;
+  overflow-wrap: anywhere;
 }
 
 .prose-editorial pre {
+  max-width: 100%;
   margin-block: 1.6em;
-  padding: 1.25rem 1.35rem;
+  padding: 1rem 1.1rem;
   border: 1px solid var(--color-line);
   border-radius: 8px;
   background: #0a0a0a !important;
   font-family: var(--font-mono);
-  font-size: 0.84rem;
-  line-height: 1.68;
+  font-size: clamp(0.76rem, 1.8vw, 0.84rem);
+  line-height: 1.65;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (min-width: 640px) {
+  .prose-editorial pre {
+    padding: 1.25rem 1.35rem;
+  }
 }
 
 .prose-editorial pre code {
@@ -226,23 +249,28 @@
 }
 
 .prose-editorial table {
+  display: block;
   width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   border-collapse: collapse;
   margin-block: 1.5em;
-  font-size: 0.92rem;
+  font-size: 0.9rem;
 }
 
 .prose-editorial th,
 .prose-editorial td {
-  padding: 0.7rem 0.9rem;
+  padding: 0.65rem 0.8rem;
   border-bottom: 1px solid var(--color-line);
   text-align: left;
+  white-space: nowrap;
 }
 
 .prose-editorial th {
   color: var(--color-ink);
   font-family: var(--font-mono);
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }

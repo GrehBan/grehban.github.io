@@ -163,12 +163,12 @@ const copy = isRu
 >
   <main data-pagefind-body>
     <!-- Hero -->
-    <section class="relative overflow-hidden pb-16 pt-12 sm:pb-24 sm:pt-20 lg:pt-24">
+    <section class="relative overflow-x-clip pb-14 pt-10 sm:pb-20 sm:pt-16 lg:pb-24 lg:pt-24">
       <!-- Subtle giant watermark monogram -->
       <div
         data-watermark
         aria-hidden="true"
-        class="pointer-events-none absolute -right-10 top-4 select-none font-display text-[clamp(14rem,32vw,28rem)] font-extrabold leading-none tracking-[-0.08em] text-white/[0.025]"
+        class="pointer-events-none absolute -right-10 top-4 select-none font-display text-[clamp(10rem,32vw,28rem)] font-extrabold leading-none tracking-[-0.08em] text-white/[0.025]"
       >
         M
       </div>
@@ -196,7 +196,7 @@ const copy = isRu
 
             <h1
               data-hero-reveal
-              class="font-display text-[clamp(2.35rem,7.2vw,5.6rem)] font-extrabold leading-[0.98] tracking-[-0.045em]"
+              class="font-display text-[clamp(2rem,7.2vw,5.6rem)] font-extrabold leading-[1.02] tracking-[-0.045em] sm:leading-[0.98]"
             >
               <span class="text-ink">{copy.heroLine1}</span><span class="text-accent">.</span>{" "}
               <span class="text-ink-muted">{copy.heroLine1Muted}</span><span class="text-accent">.</span>
@@ -242,7 +242,7 @@ const copy = isRu
 
         <!-- Restrained avatar + circular stamp badge -->
         <div data-hero-reveal class="relative mx-auto flex shrink-0 items-center justify-center lg:mx-0">
-          <div class="relative h-44 w-44 sm:h-52 sm:w-52">
+          <div class="relative h-40 w-40 sm:h-48 sm:w-48 lg:h-52 lg:w-52">
             <svg
               viewBox="0 0 220 220"
               aria-hidden="true"
@@ -289,13 +289,13 @@ const copy = isRu
     <Marquee items={marqueeItems} />
 
     <!-- Projects -->
-    <section id="projects" class="site-shell py-20 sm:py-28" aria-labelledby="projects-title">
-      <div data-reveal class="mb-12 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-        <div>
+    <section id="projects" class="site-shell py-16 sm:py-24 lg:py-28" aria-labelledby="projects-title">
+      <div data-reveal class="mb-10 flex flex-col justify-between gap-5 sm:mb-12 lg:flex-row lg:items-end lg:gap-6">
+        <div class="min-w-0">
           <p class="mb-3 font-mono text-xs uppercase tracking-[0.18em] text-accent">{copy.projectsLabel}</p>
           <h2
             id="projects-title"
-            class="font-display text-[clamp(2.1rem,4.5vw,3.4rem)] font-extrabold tracking-[-0.04em] text-ink"
+            class="font-display text-[clamp(1.85rem,4.5vw,3.4rem)] font-extrabold tracking-[-0.04em] text-ink"
           >
             {copy.projectsTitle}<span class="text-accent">.</span>
           </h2>
@@ -303,14 +303,14 @@ const copy = isRu
         <p class="max-w-md text-sm leading-relaxed text-ink-soft sm:text-base">{copy.projectsLead}</p>
       </div>
 
-      <div class="grid gap-6 md:grid-cols-2">
+      <div class="grid gap-5 sm:gap-6 md:grid-cols-2">
         {projects.map((project, index) => {
           const slug = project.id.replace(/^ru\//, "");
           const href = `${homePath}projects/${slug}/`;
           return (
             <article
               data-reveal
-              class="group flex flex-col overflow-hidden rounded-xl border border-line bg-surface transition-colors duration-200 hover:border-line-strong hover:bg-surface-raised"
+              class="group flex min-w-0 flex-col overflow-hidden rounded-xl border border-line bg-surface transition-colors duration-200 hover:border-line-strong hover:bg-surface-raised"
             >
               <a href={href} class="block overflow-hidden border-b border-line bg-[#090909]">
                 <img
@@ -323,8 +323,8 @@ const copy = isRu
                 />
               </a>
 
-              <div class="flex flex-1 flex-col p-6">
-                <div class="mb-3 flex items-center justify-between gap-3 font-mono text-[11px] text-ink-muted">
+              <div class="flex min-w-0 flex-1 flex-col p-5 sm:p-6">
+                <div class="mb-3 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-ink-muted">
                   <span class="uppercase tracking-[0.12em]">
                     0{index + 1} / {project.data.pythonVersion ?? "repo"}
                   </span>
@@ -335,7 +335,7 @@ const copy = isRu
                   )}
                 </div>
 
-                <h3 class="font-display text-2xl font-bold tracking-[-0.03em] text-ink">
+                <h3 class="font-display text-xl font-bold tracking-[-0.03em] text-ink sm:text-2xl">
                   <a href={href} class="transition-colors group-hover:text-accent">
                     {project.data.title}
                   </a>
@@ -353,24 +353,26 @@ const copy = isRu
                   ))}
                 </div>
 
-                <div class="mt-6 flex items-center justify-between border-t border-line pt-4 font-mono text-xs">
-                  <a
-                    href={href}
-                    class="inline-flex items-center gap-1.5 font-medium text-ink transition-colors hover:text-accent"
-                  >
-                    <span>{copy.caseStudy}</span>
-                    <Icon name="lucide:arrow-right" class="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-                  </a>
-                  <a
-                    href={project.data.repoUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    class="inline-flex items-center gap-1 text-ink-muted transition-colors hover:text-ink"
-                    aria-label={`${copy.repo}: ${project.data.title}`}
-                  >
-                    <span>{copy.repo}</span>
-                    <Icon name="lucide:arrow-up-right" class="h-3.5 w-3.5" aria-hidden="true" />
-                  </a>
+                <div class="mt-auto pt-6">
+                  <div class="flex flex-wrap items-center justify-between gap-2 border-t border-line pt-4 font-mono text-xs">
+                    <a
+                      href={href}
+                      class="inline-flex items-center gap-1.5 font-medium text-ink transition-colors hover:text-accent"
+                    >
+                      <span>{copy.caseStudy}</span>
+                      <Icon name="lucide:arrow-right" class="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                    </a>
+                    <a
+                      href={project.data.repoUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      class="inline-flex items-center gap-1 text-ink-muted transition-colors hover:text-ink"
+                      aria-label={`${copy.repo}: ${project.data.title}`}
+                    >
+                      <span>{copy.repo}</span>
+                      <Icon name="lucide:arrow-up-right" class="h-3.5 w-3.5" aria-hidden="true" />
+                    </a>
+                  </div>
                 </div>
               </div>
             </article>
@@ -392,14 +394,14 @@ const copy = isRu
     </section>
 
     <!-- Stack / Expertise (editorial rows) -->
-    <section id="stack" class="border-t border-line py-20 sm:py-28" aria-labelledby="stack-title">
+    <section id="stack" class="border-t border-line py-16 sm:py-24 lg:py-28" aria-labelledby="stack-title">
       <div class="site-shell">
-        <div data-reveal class="mb-12 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-          <div>
+        <div data-reveal class="mb-10 flex flex-col justify-between gap-5 sm:mb-12 lg:flex-row lg:items-end lg:gap-6">
+          <div class="min-w-0">
             <p class="mb-3 font-mono text-xs uppercase tracking-[0.18em] text-accent">{copy.stackLabel}</p>
             <h2
               id="stack-title"
-              class="font-display text-[clamp(2.1rem,4.5vw,3.4rem)] font-extrabold tracking-[-0.04em] text-ink"
+              class="font-display text-[clamp(1.85rem,4.5vw,3.4rem)] font-extrabold tracking-[-0.04em] text-ink"
             >
               {copy.stackTitle}<span class="text-accent">.</span>
             </h2>
@@ -411,18 +413,18 @@ const copy = isRu
           {areas.map((area, index) => (
             <div
               data-reveal
-              class="group grid gap-4 py-6 transition-colors hover:bg-white/[0.015] md:grid-cols-[56px_minmax(0,1fr)_minmax(0,1.15fr)] md:items-baseline md:gap-8 md:px-3"
+              class="group grid min-w-0 gap-3 py-5 transition-colors hover:bg-white/[0.015] sm:gap-4 sm:py-6 md:grid-cols-[56px_minmax(0,1fr)_minmax(0,1.15fr)] md:items-baseline md:gap-8 md:px-3"
             >
               <span class="font-mono text-xs text-ink-muted transition-colors group-hover:text-accent">
                 0{index + 1}
               </span>
-              <div>
+              <div class="min-w-0">
                 <h3 class="font-display text-lg font-bold tracking-[-0.02em] text-ink sm:text-xl">
                   {area.title}
                 </h3>
                 <p class="mt-1 text-sm leading-relaxed text-ink-soft">{area.description}</p>
               </div>
-              <div class="flex flex-wrap gap-1.5 md:justify-end">
+              <div class="flex min-w-0 flex-wrap gap-1.5 md:justify-end">
                 {area.tags.map((tag) => (
                   <span class="rounded border border-line bg-surface px-2.5 py-1 font-mono text-[11px] text-ink-soft">
                     {tag}
@@ -436,20 +438,20 @@ const copy = isRu
     </section>
 
     <!-- About -->
-    <section id="about" class="border-t border-line py-20 sm:py-28" aria-labelledby="about-title">
-      <div class="site-shell grid gap-12 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.15fr)] lg:items-start">
-        <div data-reveal class="space-y-6">
-          <div>
+    <section id="about" class="border-t border-line py-16 sm:py-24 lg:py-28" aria-labelledby="about-title">
+      <div class="site-shell grid min-w-0 gap-10 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.15fr)] lg:items-start lg:gap-12">
+        <div data-reveal class="min-w-0 space-y-6">
+          <div class="min-w-0">
             <p class="mb-3 font-mono text-xs uppercase tracking-[0.18em] text-accent">{copy.aboutLabel}</p>
             <h2
               id="about-title"
-              class="font-display text-[clamp(2.1rem,4.5vw,3.4rem)] font-extrabold leading-[1.04] tracking-[-0.04em] text-ink"
+              class="font-display text-[clamp(1.85rem,4.5vw,3.4rem)] font-extrabold leading-[1.04] tracking-[-0.04em] text-ink"
             >
               {copy.aboutTitle}<span class="text-accent">.</span>
             </h2>
           </div>
 
-          <div class="overflow-hidden rounded-xl border border-line bg-surface">
+          <div class="min-w-0 max-w-full overflow-hidden rounded-xl border border-line bg-surface">
             <div class="flex items-center justify-between border-b border-line px-4 py-2.5 font-mono text-[11px] text-ink-muted">
               <span>profile.py</span>
               <span class="flex items-center gap-1.5">
@@ -457,13 +459,13 @@ const copy = isRu
                 Python 3.10+
               </span>
             </div>
-            <div class="overflow-x-auto p-5 text-[13px] leading-relaxed [&_pre]:!m-0 [&_pre]:!bg-transparent [&_pre]:!p-0">
+            <div class="max-w-full overflow-x-auto p-4 text-[12px] leading-relaxed sm:p-5 sm:text-[13px] [&_pre]:!m-0 [&_pre]:!bg-transparent [&_pre]:!p-0">
               <Code code={engineerSnippet} lang="python" theme="vesper" />
             </div>
           </div>
         </div>
 
-        <div data-reveal class="space-y-5 text-base leading-[1.78] text-ink-soft lg:pt-12">
+        <div data-reveal class="min-w-0 space-y-5 text-sm leading-[1.78] text-ink-soft sm:text-base lg:pt-12">
           <p class="text-lg font-medium text-ink">{copy.aboutP1}</p>
           <p set:html={copy.aboutP2} class="[&_strong]:font-semibold [&_strong]:text-ink" />
           <p set:html={copy.aboutP3} class="[&_strong]:font-semibold [&_strong]:text-ink" />
@@ -472,14 +474,14 @@ const copy = isRu
     </section>
 
     <!-- Blog -->
-    <section id="blog" class="border-t border-line py-20 sm:py-28" aria-labelledby="blog-title">
+    <section id="blog" class="border-t border-line py-16 sm:py-24 lg:py-28" aria-labelledby="blog-title">
       <div class="site-shell">
-        <div data-reveal class="mb-12 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-          <div>
+        <div data-reveal class="mb-10 flex flex-col justify-between gap-5 sm:mb-12 lg:flex-row lg:items-end lg:gap-6">
+          <div class="min-w-0">
             <p class="mb-3 font-mono text-xs uppercase tracking-[0.18em] text-accent">{copy.blogLabel}</p>
             <h2
               id="blog-title"
-              class="font-display text-[clamp(2.1rem,4.5vw,3.4rem)] font-extrabold tracking-[-0.04em] text-ink"
+              class="font-display text-[clamp(1.85rem,4.5vw,3.4rem)] font-extrabold tracking-[-0.04em] text-ink"
             >
               {copy.blogTitle}<span class="text-accent">.</span>
             </h2>
@@ -493,10 +495,10 @@ const copy = isRu
               const slug = post.id.replace(/^ru\//, "");
               const postHref = `${homePath}blog/${slug}/`;
               return (
-                <article data-reveal class="group">
+                <article data-reveal class="group min-w-0">
                   <a
                     href={postHref}
-                    class="grid gap-4 py-7 transition-colors hover:bg-white/[0.015] md:grid-cols-[150px_1fr_auto] md:items-start md:gap-8 md:px-3"
+                    class="grid min-w-0 gap-3 py-6 transition-colors hover:bg-white/[0.015] sm:gap-4 sm:py-7 md:grid-cols-[150px_minmax(0,1fr)_auto] md:items-start md:gap-8 md:px-3"
                   >
                     <time
                       datetime={post.data.pubDate.toISOString()}
@@ -504,7 +506,7 @@ const copy = isRu
                     >
                       {formatDate(post.data.pubDate)}
                     </time>
-                    <div>
+                    <div class="min-w-0">
                       <h3 class="font-display text-xl font-bold tracking-[-0.025em] text-ink transition-colors group-hover:text-accent sm:text-2xl">
                         {post.data.title}
                       </h3>
@@ -546,50 +548,50 @@ const copy = isRu
     </section>
 
     <!-- Contact (no Formspree placeholder — direct links + copy email) -->
-    <section id="contact" class="border-t border-line py-20 sm:py-28" aria-labelledby="contact-title">
+    <section id="contact" class="border-t border-line py-16 sm:py-24 lg:py-28" aria-labelledby="contact-title">
       <div class="site-shell">
-        <div data-reveal class="grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
-          <div>
+        <div data-reveal class="grid min-w-0 gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-end lg:gap-12">
+          <div class="min-w-0">
             <p class="mb-3 font-mono text-xs uppercase tracking-[0.18em] text-accent">{copy.contactLabel}</p>
             <h2
               id="contact-title"
-              class="font-display text-[clamp(2.3rem,5vw,4rem)] font-extrabold leading-[1.02] tracking-[-0.045em] text-ink"
+              class="font-display text-[clamp(1.95rem,5vw,4rem)] font-extrabold leading-[1.03] tracking-[-0.045em] text-ink"
             >
               {copy.contactTitle}<span class="text-accent">.</span>
             </h2>
-            <p class="mt-5 max-w-lg text-base leading-relaxed text-ink-soft">{copy.contactLead}</p>
+            <p class="mt-4 max-w-lg text-sm leading-relaxed text-ink-soft sm:mt-5 sm:text-base">{copy.contactLead}</p>
           </div>
 
-          <div class="flex flex-col gap-3">
+          <div class="flex min-w-0 flex-col gap-3">
             <a
               href="https://github.com/GrehBan"
               target="_blank"
               rel="noreferrer"
-              class="group flex items-center justify-between rounded-xl border border-line bg-surface px-5 py-4 transition-colors hover:border-line-strong hover:bg-surface-raised"
+              class="group flex min-w-0 items-center justify-between gap-3 rounded-xl border border-line bg-surface px-4 py-3.5 transition-colors hover:border-line-strong hover:bg-surface-raised sm:px-5 sm:py-4"
             >
-              <div class="flex items-center gap-3">
-                <Icon name="lucide:github" class="h-4 w-4 text-accent" aria-hidden="true" />
+              <div class="flex min-w-0 items-center gap-3">
+                <Icon name="lucide:github" class="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
                 <span class="font-display text-sm font-semibold text-ink">GitHub</span>
-                <span class="font-mono text-xs text-ink-muted">@GrehBan</span>
+                <span class="truncate font-mono text-xs text-ink-muted">@GrehBan</span>
               </div>
-              <Icon name="lucide:arrow-up-right" class="h-4 w-4 text-ink-muted transition-colors group-hover:text-accent" aria-hidden="true" />
+              <Icon name="lucide:arrow-up-right" class="h-4 w-4 shrink-0 text-ink-muted transition-colors group-hover:text-accent" aria-hidden="true" />
             </a>
 
             <a
               href="https://t.me/maxexban"
               target="_blank"
               rel="noreferrer"
-              class="group flex items-center justify-between rounded-xl border border-line bg-surface px-5 py-4 transition-colors hover:border-line-strong hover:bg-surface-raised"
+              class="group flex min-w-0 items-center justify-between gap-3 rounded-xl border border-line bg-surface px-4 py-3.5 transition-colors hover:border-line-strong hover:bg-surface-raised sm:px-5 sm:py-4"
             >
-              <div class="flex items-center gap-3">
-                <Icon name="lucide:send" class="h-4 w-4 text-accent" aria-hidden="true" />
+              <div class="flex min-w-0 items-center gap-3">
+                <Icon name="lucide:send" class="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
                 <span class="font-display text-sm font-semibold text-ink">Telegram</span>
-                <span class="font-mono text-xs text-ink-muted">@maxexban</span>
+                <span class="truncate font-mono text-xs text-ink-muted">@maxexban</span>
               </div>
-              <Icon name="lucide:arrow-up-right" class="h-4 w-4 text-ink-muted transition-colors group-hover:text-accent" aria-hidden="true" />
+              <Icon name="lucide:arrow-up-right" class="h-4 w-4 shrink-0 text-ink-muted transition-colors group-hover:text-accent" aria-hidden="true" />
             </a>
 
-            <div class="flex items-center justify-between gap-3 rounded-xl border border-line bg-surface px-5 py-4 transition-colors hover:border-line-strong hover:bg-surface-raised">
+            <div class="flex min-w-0 flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-surface px-4 py-3.5 transition-colors hover:border-line-strong hover:bg-surface-raised sm:flex-nowrap sm:px-5 sm:py-4">
               <a href={`mailto:${copy.emailValue}`} class="flex min-w-0 items-center gap-3">
                 <Icon name="lucide:mail" class="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
                 <span class="font-display text-sm font-semibold text-ink">Email</span>

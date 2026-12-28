@@ -50,7 +50,7 @@ const siteName =
 <html lang={language} class="bg-canvas text-ink">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -86,7 +86,7 @@ const siteName =
   </head>
   <body id="top" class="flex min-h-dvh flex-col bg-canvas text-ink">
     <Header language={language} localizedHome={localizedHome} switchHref={switchHref} />
-    <div class="flex-1">
+    <div class="min-w-0 flex-1 overflow-x-clip">
       <slot />
     </div>
     <Footer language={language} localizedHome={localizedHome} rssHref={rssHref} />
